@@ -52,15 +52,10 @@ def actualizar():
         return jsonify({"Error": str(e)}), 500
 
 # Ruta para eliminar
-@controladorAlumnoBP.route('/eliminarAlumno', methods=['DELETE'])
-def eliminar():
-    idReq = request.form.get('txtId', '').strip()
-
-    if not idReq:
-        return jsonify({"Error": "El ID es obligatorio"}), 400
-
+@controladorAlumnoBP.route('/eliminarAlumno/<int:id>', methods=['PUT'])
+def eliminar(id):
     try:
-        softDeleteEstudiante(idReq)
+        softDeleteEstudiante(id)
         return jsonify({"Completado": "Estudiante eliminado"}), 200
     except Exception as e:
         return jsonify({"Error": str(e)}), 500
